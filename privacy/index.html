@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隱私權政策・FareGame</title>
+  <meta name="description" content="FareGame 隱私權政策：趟次資料只存在你的裝置，只透過 Firebase 接收當機報告與使用統計，沒有廣告。">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://dh46tw.github.io/faregame/privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="FareGame">
+  <meta property="og:title" content="FareGame 隱私權政策">
+  <meta property="og:description" content="趟次資料只存在你的裝置，只透過 Firebase 接收當機報告與使用統計，沒有廣告。">
+  <meta property="og:url" content="https://dh46tw.github.io/faregame/privacy/">
+  <meta property="og:image" content="https://dh46tw.github.io/faregame/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/privacy.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../">
+        <img src="../assets/img/icon-192.png" alt="" width="32" height="32">
+        FareGame
+      </a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="../#features">功能</a>
+        <a href="./" aria-current="page">隱私權政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="policy">
+    <div class="container policy-container">
+      <header class="policy-head">
+        <span class="eyebrow">FareGame</span>
+        <h1 class="policy-title">隱私權政策</h1>
+        <p class="policy-date">生效日期：<time datetime="2026-12-01">2026-12-01</time></p>
+      </header>
+
+      <article class="paper policy-paper">
+        <p>本隱私權政策說明 FareGame（以下稱「本 App」）如何處理你的資料。本 App 由 dh46tw（以下稱「我們」）開發與維護，並依中華民國《個人資料保護法》處理個人資料。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 class="toc-title" id="toc-title">目錄</h2>
+          <ol>
+            <li><a href="#summary">摘要</a></li>
+            <li><a href="#local-data">1. 只存在你裝置上的資料</a></li>
+            <li><a href="#firebase">2. 透過 Firebase 蒐集的資料</a></li>
+            <li><a href="#rights">3. 你的權利與刪除資料</a></li>
+            <li><a href="#children">4. 兒童</a></li>
+            <li><a href="#changes">5. 政策變更</a></li>
+            <li><a href="#contact">6. 聯絡我們</a></li>
+          </ol>
+        </nav>
+
+        <section id="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">摘要</h2>
+          <ul class="lcd policy-summary">
+            <li>本 App 沒有帳號，也沒有我們自己的伺服器。</li>
+            <li>趟次資料（位置、里程、車資、上下車時間、車號、司機名稱）只存在你的裝置，不會傳給我們。</li>
+            <li>我們只透過 Google 的 Firebase 服務接收當機報告與使用統計，內容不含上述趟次資料。</li>
+            <li>本 App 沒有廣告，也不蒐集廣告 ID。</li>
+          </ul>
+        </section>
+
+        <section id="local-data" aria-labelledby="local-data-title">
+          <h2 id="local-data-title">1. 只存在你裝置上的資料</h2>
+          <p>下列資料只在你的裝置上處理與保存，我們無法取得：</p>
+          <table class="policy-table">
+            <thead>
+              <tr><th scope="col">資料</th><th scope="col">用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="資料">精確位置與大略位置</td><td data-label="用途">計算趟次的里程與車資</td></tr>
+              <tr><td data-label="資料">趟次紀錄：上下車時間、里程、高速公路里程、延滯時間、車資、通行費、使用的費率</td><td data-label="用途">顯示歷史紀錄與乘車證明</td></tr>
+              <tr><td data-label="資料">設定：縣市費率、自訂費率、車號、司機名稱等你輸入的內容</td><td data-label="用途">計算車資、印在乘車證明上</td></tr>
+            </tbody>
+          </table>
+
+          <h3>位置</h3>
+          <p>本 App 只在趟次進行中（通知列顯示計程通知時）取得精確位置。在這段期間，即使你切換到其他 App，本 App 仍會繼續定位，以免漏算里程；趟次回到空車後就停止定位。位置只在裝置上用來計算里程，不會上傳，也不會送進 Firebase。</p>
+          <p>定位功能由裝置上的 Google Play 服務提供。Google 如何處理定位資料，依你裝置的定位設定與 <a href="https://policies.google.com/privacy">Google 隱私權政策</a> 辦理。</p>
+
+          <h3>通知</h3>
+          <p>本 App 請求通知權限，用來在趟次進行中顯示計程通知。拒絕通知權限不影響車資計算。</p>
+
+          <h3>分享乘車證明</h3>
+          <p>只有在你按下分享時，乘車證明圖片才會交給你選擇的 App（例如通訊軟體）。之後如何處理這張圖片，依那個 App 的隱私權政策辦理。</p>
+
+          <h3>Android 雲端備份</h3>
+          <p>本 App 使用 Android 的自動備份功能。如果你在裝置上開啟了備份，歷史紀錄與設定會備份到<strong>你自己的 Google 帳號</strong>，在換新裝置時還原。我們無法讀取這些備份。你可以在裝置的系統設定中關閉備份。</p>
+        </section>
+
+        <section id="firebase" aria-labelledby="firebase-title">
+          <h2 id="firebase-title">2. 透過 Firebase 蒐集的資料</h2>
+          <p>為了找出當機原因、了解功能的使用情形，本 App 使用 Google 提供的兩項服務：</p>
+          <table class="policy-table">
+            <thead>
+              <tr><th scope="col">服務</th><th scope="col">蒐集的資料</th><th scope="col">用途</th><th scope="col">保存期限</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="服務">Firebase Crashlytics</td>
+                <td data-label="蒐集的資料">當機與錯誤紀錄、裝置型號、作業系統版本、App 版本、裝置狀態（例如可用記憶體）、Crashlytics 安裝 ID</td>
+                <td data-label="用途">找出並修正當機與錯誤</td>
+                <td data-label="保存期限">90 天</td>
+              </tr>
+              <tr>
+                <td data-label="服務">Firebase Analytics（Google Analytics for Firebase）</td>
+                <td data-label="蒐集的資料">畫面瀏覽與功能操作事件（例如開始趟次、選擇費率）、App 執行個體 ID、裝置型號、作業系統版本、語言、安裝來源、依 IP 位址推估的大略地區（國家或城市層級）</td>
+                <td data-label="用途">了解哪些功能被使用、改善 App</td>
+                <td data-label="保存期限">2 個月</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>我們承諾：</p>
+          <ul class="policy-list">
+            <li>位置、里程、車資、上下車時間、車號、司機名稱<strong>一律不會</strong>放進 Analytics 事件或 Crashlytics 紀錄。</li>
+            <li><strong>不蒐集</strong>廣告 ID，也不使用 Firebase 資料投放廣告或建立廣告剖析資料。</li>
+            <li>不出售資料，也不提供給 Google 以外的第三方。Google 是替我們處理資料的服務供應商。</li>
+          </ul>
+
+          <h3>跨境傳輸</h3>
+          <p>Firebase 的資料會傳送到 Google 的伺服器，這些伺服器可能位於台灣以外的國家或地區。Google 如何處理這些資料，請見 <a href="https://firebase.google.com/support/privacy">Firebase 隱私權與安全性</a>。</p>
+        </section>
+
+        <section id="rights" aria-labelledby="rights-title">
+          <h2 id="rights-title">3. 你的權利與刪除資料</h2>
+          <ul class="policy-list">
+            <li><strong>本機資料</strong>：解除安裝本 App，或在系統設定中「清除儲存空間」，就會刪除裝置上的所有趟次紀錄與設定。雲端備份可以在你的 Google 帳號備份設定中刪除。</li>
+            <li><strong>Firebase 資料</strong>：Firebase 資料會在上述保存期限到期後自動刪除。你也可以依個資法來信要求查詢、更正或刪除。因為本 App 沒有帳號，請在信中附上 App 版本與大約的使用時間，方便我們協助處理。</li>
+          </ul>
+        </section>
+
+        <section id="children" aria-labelledby="children-title">
+          <h2 id="children-title">4. 兒童</h2>
+          <p>本 App 不以 13 歲以下的兒童為對象，也不會在知情的情況下蒐集兒童的個人資料。</p>
+        </section>
+
+        <section id="changes" aria-labelledby="changes-title">
+          <h2 id="changes-title">5. 政策變更</h2>
+          <p>本政策如有變更，我們會更新本頁內容與頁首的生效日期。</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">6. 聯絡我們</h2>
+          <p>如對本政策有任何疑問，請來信：<a href="mailto:dh46tw.support@gmail.com">dh46tw.support@gmail.com</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="../">
+          <img src="../assets/img/icon-192.png" alt="" width="32" height="32">
+          FareGame
+        </a>
+        <ul class="footer-links">
+          <li><a href="./">隱私權政策</a></li>
+          <li><a href="mailto:dh46tw.support@gmail.com">dh46tw.support@gmail.com</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">純屬好玩。本 App 為計程車表模擬，非正式收據，實際費率以各縣市公告為準。</p>
+      <p>© 2026 dh46tw</p>
+    </div>
+  </footer>
+</body>
+</html>

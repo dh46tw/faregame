@@ -1,0 +1,235 @@
+/* 首頁專用版面 */
+
+.section {
+  padding-top: clamp(72px, 10vw, 120px);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+/* ── 首屏 ── */
+.hero {
+  padding: clamp(40px, 7vw, 88px) 0 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-title {
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.hero-title span {
+  color: var(--lcd);
+}
+
+.hero-lead {
+  max-width: 30em;
+  color: var(--text-2);
+  font-size: clamp(17px, 1.6vw, 19px);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-note {
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.hero-visual {
+  margin: 0;
+}
+
+/* ── 功能鍵說明 ── */
+.fkey-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.fkey-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 14px 20px;
+  background: var(--shell);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.fkey-card h3 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.fkey-card p {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── 功能介紹：文字與截圖左右排列 ── */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  padding: 48px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.feature--reverse .feature-copy {
+  order: 2;
+}
+
+.feature--wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 30em;
+}
+
+.feature-copy p {
+  color: var(--text-2);
+}
+
+.feature-title {
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.feature-shots {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.feature-shots .phone {
+  width: min(280px, 60vw);
+}
+
+.feature-shots--pair .phone {
+  width: min(240px, 44vw);
+}
+
+.feature-shots--pair .phone:nth-child(2) {
+  margin-top: 48px;
+}
+
+/* ── 隱私重點 ── */
+.privacy-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--shell);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-shell);
+}
+
+.privacy-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.privacy-copy .btn {
+  margin-top: 8px;
+}
+
+.privacy-list {
+  margin: 0;
+  padding: 8px 24px;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.privacy-list li {
+  padding: 14px 0;
+  border-bottom: 2px solid var(--lcd-rule);
+}
+
+.privacy-list li:last-child {
+  border-bottom: 0;
+}
+
+/* ── 平板 ── */
+@media (max-width: 960px) {
+  .fkey-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .privacy-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 手機 ── */
+@media (max-width: 760px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .fkey-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .fkey-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .fkey-card .key {
+    flex: none;
+    width: 104px;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature--reverse .feature-copy {
+    order: 0;
+  }
+}

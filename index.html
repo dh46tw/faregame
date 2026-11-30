@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FareGame・把手機變成台灣計程車表</title>
+  <meta name="description" content="FareGame 依台灣各縣市公告的計程車費率，用 GPS 計算里程、延滯與車資，下車再產生一張乘車證明。純屬好玩的計程車表模擬 App。">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://dh46tw.github.io/faregame/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="FareGame">
+  <meta property="og:title" content="FareGame・把手機變成台灣計程車表">
+  <meta property="og:description" content="依各縣市公告費率跳表，下車產生乘車證明。純屬好玩的計程車表模擬 App。">
+  <meta property="og:url" content="https://dh46tw.github.io/faregame/">
+  <meta property="og:image" content="https://dh46tw.github.io/faregame/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/meter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./">
+        <img src="assets/img/icon-192.png" alt="" width="32" height="32">
+        FareGame
+      </a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="#features">功能</a>
+        <a href="privacy/">隱私權政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Android・即將推出</span>
+          <h1 class="hero-title">把手機變成<br><span>計程車表</span></h1>
+          <p class="hero-lead">FareGame 依台灣各縣市公告的計程車費率，用 GPS 算里程、算延滯、跳車資。下車再印一張乘車證明，傳給朋友。</p>
+          <div class="hero-actions">
+            <span class="btn" role="link" aria-disabled="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              Google Play 即將推出
+            </span>
+            <a class="btn btn--ghost" href="#keys">看看怎麼玩</a>
+          </div>
+          <p class="hero-note">純屬好玩，非正式計費工具。</p>
+        </div>
+
+        <figure class="hero-visual" role="img" aria-label="FareGame 計程中的表頭畫面：液晶面板顯示時間、車資、里程、延滯計時與費率，下方是 F1 到 F5 功能鍵與設定鍵">
+          <div class="meter">
+            <div class="lcd">
+              <div class="lcd-top">
+                <div class="lcd-clock">
+                  <div class="lcd-clock-labels"><span>時</span><span>分</span><span>秒</span></div>
+                  <span class="digits digits--left" data-ghost="88:88:88"><span data-meter="clock">16:36:56</span></span>
+                </div>
+                <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true"><rect x="0" y="13" width="5" height="7" rx="1"></rect><rect x="8" y="7" width="5" height="13" rx="1"></rect><rect x="16" y="0" width="5" height="20" rx="1"></rect></svg>
+              </div>
+              <div class="lcd-fare">
+                <span class="lcd-label">車資</span>
+                <div class="lcd-fare-value">
+                  <span class="digits" data-ghost="8888"><span data-meter="fare">95</span></span>
+                  <span class="lcd-unit">元</span>
+                </div>
+              </div>
+              <dl class="lcd-rows">
+                <div class="lcd-row">
+                  <dt>里程</dt>
+                  <dd><span class="digits"><span data-meter="km">1.62</span></span><span class="lcd-row-unit">公里</span></dd>
+                </div>
+                <div class="lcd-row">
+                  <dt>延滯計時</dt>
+                  <dd><span class="digits"><span>00:38</span></span><span class="lcd-row-unit">分秒</span></dd>
+                </div>
+                <div class="lcd-row">
+                  <dt>費率</dt>
+                  <dd>台中</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="key-grid">
+              <span class="key"><span class="key-led"></span><span class="key-chip">F1</span><span class="key-label">空車</span></span>
+              <span class="key"><span class="key-led is-on"></span><span class="key-chip">F2</span><span class="key-label">計程計時</span></span>
+              <span class="key"><span class="key-led"></span><span class="key-chip">F3</span><span class="key-label">停</span></span>
+              <span class="key"><span class="key-led"></span><span class="key-chip">F4</span><span class="key-label">高速公路</span></span>
+              <span class="key"><span class="key-led"></span><span class="key-chip">F5</span><span class="key-label">列印</span></span>
+              <span class="key key--icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+                <span class="key-label">設定</span>
+              </span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 功能鍵 -->
+    <section class="section" id="keys" aria-labelledby="keys-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">操作</span>
+          <h2 class="section-title" id="keys-title">五顆功能鍵，就是全部操作</h2>
+          <p class="section-lead">按鍵照著實體計程車表排列，上車、暫停、上高速公路、下車列印，一鍵一個動作。</p>
+        </header>
+        <ol class="fkey-list">
+          <li class="fkey-card">
+            <span class="key" aria-hidden="true"><span class="key-led"></span><span class="key-chip">F1</span><span class="key-label">空車</span></span>
+            <div>
+              <h3>空車</h3>
+              <p>結束這一趟，回到待客狀態。</p>
+            </div>
+          </li>
+          <li class="fkey-card">
+            <span class="key" aria-hidden="true"><span class="key-led is-on"></span><span class="key-chip">F2</span><span class="key-label">計程計時</span></span>
+            <div>
+              <h3>計程計時</h3>
+              <p>乘客上車就按下，里程與延滯計時同時開始。</p>
+            </div>
+          </li>
+          <li class="fkey-card">
+            <span class="key" aria-hidden="true"><span class="key-led"></span><span class="key-chip">F3</span><span class="key-label">停</span></span>
+            <div>
+              <h3>停</h3>
+              <p>到站停表，車資定格；再按一次繼續計程。</p>
+            </div>
+          </li>
+          <li class="fkey-card">
+            <span class="key" aria-hidden="true"><span class="key-led"></span><span class="key-chip">F4</span><span class="key-label">高速公路</span></span>
+            <div>
+              <h3>高速公路</h3>
+              <p>上下高速公路時切換，另外累計通行費。</p>
+            </div>
+          </li>
+          <li class="fkey-card">
+            <span class="key" aria-hidden="true"><span class="key-led"></span><span class="key-chip">F5</span><span class="key-label">列印</span></span>
+            <div>
+              <h3>列印</h3>
+              <p>停表後產生這一趟的乘車證明。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 功能介紹 -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">功能</span>
+          <h2 class="section-title" id="features-title">跟真的計程車表一樣算</h2>
+        </header>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3 class="feature-title">依各縣市公告費率跳表</h3>
+            <p>選擇所在縣市，起程、續程、延滯計時與夜間費率自動套用。夜間費率依上車時間判定，整趟不會中途切換。</p>
+            <p>想試試別的算法，也可以自訂起跳距離、起跳金額、續跳距離與計時秒數，新設定從下一趟開始生效。</p>
+          </div>
+          <div class="feature-shots feature-shots--pair">
+            <figure class="phone">
+              <img src="assets/img/settings-400.webp" srcset="assets/img/settings-400.webp 400w, assets/img/settings-800.webp 800w" sizes="(min-width: 900px) 240px, 45vw" width="400" height="892" loading="lazy" alt="設定頁：已選台中費率，列出日間與夜間的起程、續程與延滯計時">
+            </figure>
+            <figure class="phone">
+              <img src="assets/img/custom-rate-400.webp" srcset="assets/img/custom-rate-400.webp 400w, assets/img/custom-rate-800.webp 800w" sizes="(min-width: 900px) 240px, 45vw" width="400" height="892" loading="lazy" alt="自訂車資費率：可輸入起跳距離、起跳金額、續跳距離、計時秒數與每跳金額">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature feature--reverse">
+          <div class="feature-copy">
+            <h3 class="feature-title">上了高速公路，按 F4</h3>
+            <p>F4 亮燈期間，高速公路里程另外累計每公里通行費，金額顯示在液晶面板上，也會列進乘車證明。每公里通行費可以在設定裡調整。</p>
+          </div>
+          <div class="feature-shots">
+            <figure class="phone">
+              <img src="assets/img/highway-400.webp" srcset="assets/img/highway-400.webp 400w, assets/img/highway-800.webp 800w" sizes="(min-width: 900px) 280px, 60vw" width="400" height="892" loading="lazy" alt="計程中且 F4 高速公路亮燈的畫面，通行費欄顯示 2 元、1.31 公里">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature feature--wide">
+          <div class="feature-copy">
+            <h3 class="feature-title">橫放在車架上也能看</h3>
+            <p>手機轉成橫向，液晶面板與功能鍵改成橫向排列，更像真實的計程車表。</p>
+          </div>
+          <figure class="phone phone--landscape">
+            <img src="assets/img/landscape-1000.webp" srcset="assets/img/landscape-1000.webp 1000w, assets/img/landscape-1800.webp 1800w" sizes="(min-width: 1120px) 1040px, 92vw" width="1000" height="448" loading="lazy" alt="橫向畫面：左側是時間與車資，右側列出里程、延滯計時、通行費與費率，下方一列六顆按鍵">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3 class="feature-title">每一趟都留下乘車證明</h3>
+            <p>趟次紀錄依日期整理，可以重新打開任何一趟的乘車證明，以圖片分享給朋友。</p>
+            <p>乘車證明會列出上下車時間、里程、延滯計時與車資明細，並印上你設定的車號與司機名稱。</p>
+          </div>
+          <div class="feature-shots feature-shots--pair">
+            <figure class="phone">
+              <img src="assets/img/history-400.webp" srcset="assets/img/history-400.webp 400w, assets/img/history-800.webp 800w" sizes="(min-width: 900px) 240px, 45vw" width="400" height="892" loading="lazy" alt="歷史紀錄：依日期列出每趟的時間、里程與車資">
+            </figure>
+            <figure class="phone">
+              <img src="assets/img/receipt-400.webp" srcset="assets/img/receipt-400.webp 400w, assets/img/receipt-800.webp 800w" sizes="(min-width: 900px) 240px, 45vw" width="400" height="892" loading="lazy" alt="乘車證明：車號、司機、上下車時間、里程、車資明細與合計 142 元，下方有分享按鈕">
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 隱私重點 -->
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="privacy-panel">
+          <div class="privacy-copy">
+            <span class="eyebrow">隱私</span>
+            <h2 class="section-title" id="privacy-title">趟次資料只留在你的手機</h2>
+            <a class="btn btn--primary" href="privacy/">閱讀完整隱私權政策</a>
+          </div>
+          <ul class="lcd privacy-list">
+            <li>沒有帳號，也沒有我們自己的伺服器。</li>
+            <li>位置、里程、車資、上下車時間、車號、司機名稱只存在你的裝置，不會傳給我們。</li>
+            <li>只透過 Firebase 接收當機報告與使用統計，內容不含趟次資料。</li>
+            <li>沒有廣告，也不蒐集廣告 ID。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="./">
+          <img src="assets/img/icon-192.png" alt="" width="32" height="32">
+          FareGame
+        </a>
+        <ul class="footer-links">
+          <li><a href="privacy/">隱私權政策</a></li>
+          <li><a href="mailto:dh46tw.support@gmail.com">dh46tw.support@gmail.com</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">純屬好玩。本 App 為計程車表模擬，非正式收據，實際費率以各縣市公告為準。</p>
+      <p>© 2026 dh46tw</p>
+    </div>
+  </footer>
+</body>
+</html>

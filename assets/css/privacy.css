@@ -1,0 +1,252 @@
+/* 隱私權政策頁：乘車證明紙張風格的長文排版 */
+
+.policy-container {
+  max-width: 860px;
+}
+
+.policy-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(40px, 7vw, 72px) 0 32px;
+}
+
+.policy-title {
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+
+.policy-date {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.policy-paper {
+  padding: clamp(24px, 5vw, 56px);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.policy-paper p + p {
+  margin-top: 12px;
+}
+
+.policy-paper section {
+  padding-top: 28px;
+  margin-top: 32px;
+  border-top: 2px dashed var(--paper-rule);
+  scroll-margin-top: 16px;
+}
+
+.policy-paper h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.policy-paper h3 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.policy-paper strong {
+  font-weight: 900;
+}
+
+/* 目錄 */
+.toc {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border: 2px dashed var(--paper-rule);
+  border-radius: 8px;
+}
+
+.toc-title {
+  margin-bottom: 6px;
+  color: var(--paper-ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+/* 摘要：液晶綠標示重點 */
+.policy-summary {
+  margin: 0;
+  padding: 6px 22px;
+  list-style: none;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.policy-summary li {
+  padding: 12px 0;
+  border-bottom: 2px solid var(--lcd-rule);
+}
+
+.policy-summary li:last-child {
+  border-bottom: 0;
+}
+
+/* 清單 */
+.policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-left: 1.4em;
+}
+
+.policy-list li::marker {
+  color: var(--paper-ink-2);
+}
+
+/* 表格：桌面為表格，手機改成一列一張卡片 */
+.policy-table {
+  width: 100%;
+  margin: 16px 0 8px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.policy-table th,
+.policy-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #d6d4cc;
+}
+
+.policy-table th {
+  color: var(--paper-ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--paper-ink);
+  white-space: nowrap;
+}
+
+.policy-table td {
+  min-width: 7em;
+}
+
+.policy-table td:first-child {
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .policy-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .policy-table,
+  .policy-table tbody,
+  .policy-table tr,
+  .policy-table td {
+    display: block;
+  }
+
+  .policy-table tr {
+    padding: 12px 0;
+    border-bottom: 2px dashed var(--paper-rule);
+  }
+
+  .policy-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .policy-table td {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .policy-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--paper-ink-2);
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+/* 列印：只印政策本文，外部連結附上網址 */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .toc {
+    display: none;
+  }
+
+  .policy-head {
+    padding: 0 0 16px;
+  }
+
+  .policy-date,
+  .policy-head .eyebrow {
+    color: #000;
+  }
+
+  .policy-paper {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+
+  .policy-paper section {
+    break-inside: auto;
+  }
+
+  .policy-paper h2,
+  .policy-paper h3 {
+    break-after: avoid;
+  }
+
+  .policy-summary {
+    background: none;
+    box-shadow: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+
+  .policy-paper a[href^="http"]::after {
+    content: "（" attr(href) "）";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+
+  .policy-paper a {
+    color: #000;
+  }
+}

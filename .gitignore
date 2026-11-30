@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+
+# 字型原檔（只提交 assets/fonts/ 裡的 woff2 子集）
+*.ttf
+*.otf
