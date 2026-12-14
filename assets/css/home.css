@@ -49,7 +49,18 @@
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+}
+
+.play-badge {
+  display: inline-flex;
+  margin: -8px 0;
+}
+
+.play-badge img {
+  width: auto;
+  height: 68px;
 }
 
 .hero-note {

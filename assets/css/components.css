@@ -236,13 +236,6 @@
   color: var(--text);
 }
 
-.btn[aria-disabled="true"] {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--text-2);
-  cursor: default;
-}
-
 .btn svg {
   flex: none;
 }

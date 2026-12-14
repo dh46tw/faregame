@@ -39,7 +39,3 @@ python tools/subset_fonts.py <NotoSansTC[wght].ttf> <ShareTechMono-Regular.ttf>
 ```
 
 字型原檔：[google/fonts](https://github.com/google/fonts) 的 `ofl/notosanstc`、`ofl/sharetechmono`。
-
-## 上架之後
-
-把首頁首屏的「Google Play 即將推出」改成商店連結，並把 `.badge` 的「即將推出」字樣拿掉。

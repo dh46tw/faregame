@@ -8,8 +8,7 @@ FareGame 是一個把手機變成台灣計程車表的 Android App。它依各�
 
 - 網站：https://dh46tw.github.io/faregame/
 - 隱私權政策：https://dh46tw.github.io/faregame/privacy/
-
-App 目前尚未在 Google Play 上架。
+- Google Play：https://play.google.com/store/apps/details?id=tw.dh46.taximeter
 
 ## 聲明
 
